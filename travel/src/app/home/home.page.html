@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Hi, David 👋</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-page">
+  <ion-searchbar placeholder="Search destinations"></ion-searchbar>
+
+  <div class="categories">
+    <div class="category-card" (click)="goToCategory('most')">
+      <ion-icon name="flame-outline"></ion-icon>
+      <p>Most Viewed</p>
+    </div>
+
+    <div class="category-card" (click)="goToCategory('nearby')">
+      <ion-icon name="navigate-outline"></ion-icon>
+      <p>Nearby</p>
+    </div>
+
+    <div class="category-card" (click)="goToCategory('latest')">
+      <ion-icon name="time-outline"></ion-icon>
+      <p>Latest</p>
+    </div>
+  </div>
+
+  <h2>Popular Places</h2>
+
+  <div class="horizontal-scroll">
+    <div class="place-card" *ngFor="let place of popularPlaces" (click)="goTo(place.name)">
+      <img [src]="place.image" />
+      <div class="place-info">
+        <h3>{{ place.name }}</h3>
+        <p>{{ place.location }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

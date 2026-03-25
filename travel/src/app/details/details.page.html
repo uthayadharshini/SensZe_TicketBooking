@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ place?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="details-page" fullscreen>
+
+  <!-- Hero Image with Heart + Share -->
+  <div class="hero-container">
+    <img class="hero-img" [src]="place?.image" />
+
+    <div class="action-icons">
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon name="heart-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="sharePlace()">
+        <ion-icon name="share-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Content Box -->
+  <div class="content-box">
+    <h1>{{ place?.name }}</h1>
+
+    <div class="location">
+      <ion-icon name="location-outline"></ion-icon>
+      {{ place?.location }}
+    </div>
+
+    <p class="description">
+      Tokyo is the capital of Japan and one of the most exciting cities in the world.
+      It perfectly blends ancient temples, modern technology, anime culture,
+      cherry blossoms, and world-famous cuisine.
+    </p>
+
+    <h3>✨ Why Visit {{ place?.name }}?</h3>
+    <ul>
+      <li>Advanced technology & clean city</li>
+      <li>Rich culture & historic temples</li>
+      <li>Safe transport & friendly people</li>
+      <li>Shopping, food & nightlife</li>
+    </ul>
+
+    <h3>📍 Top Attractions</h3>
+    <ul>
+      <li>Shibuya Crossing</li>
+      <li>Tokyo Tower</li>
+      <li>Senso-ji Temple</li>
+      <li>Mount Fuji (Day Trip)</li>
+    </ul>
+
+    <ion-button expand="block" class="explore-btn">
+      Explore Travel Packages
+    </ion-button>
+  </div>
+
+</ion-content>
